@@ -59,6 +59,12 @@ async function loadGames() {
     gamesGrid.replaceChildren();
 
     games.forEach((game) => {
+      // Creamos un enlace que envolverá toda la tarjeta
+
+      const cardLink = document.createElement("a");
+      cardLink.href = "../pages/product.html";
+      cardLink.classList.add("gameCardLink");
+
       // Creamos un articulo que será cada tarjeta
 
       const card = document.createElement("article");
@@ -123,7 +129,14 @@ async function loadGames() {
 
       content.append(title, price, platforms);
       card.append(imageContainer, content);
-      gamesGrid.appendChild(card);
+
+      // Introducimos la tarjeta dentro del enlace
+
+      cardLink.appendChild(card);
+
+      // Añadimos el enlace al grid
+
+      gamesGrid.appendChild(cardLink);
     });
   } catch (error) {
     /* Aquí nos cubrimos de los errores, lo cual me viene bien ya que al principio no conseguía que cargaran y solo era por el navegador, que para que funcionara tenía que ponerlo en live server*/

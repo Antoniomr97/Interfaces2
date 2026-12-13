@@ -895,6 +895,46 @@ footer {
   border-radius: var(--radius-md);
 }
 
+/* Botón para volver a la página de juegos */
+
+.backButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: var(--spacing-3) var(--spacing-5);
+  margin-bottom: var(--spacing-6);
+
+  background-color: var(--main-color);
+  color: var(--main-text-color);
+
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-md);
+
+  font-family: var(--font-jost);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+
+  text-decoration: none;
+  cursor: pointer;
+
+  transition:
+    background-color var(--transition-normal),
+    transform var(--transition-normal),
+    box-shadow var(--transition-normal);
+}
+
+.backButton:hover {
+  background-color: var(--main-color-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+}
+
+.backButton:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 3px;
+}
+
 /*   -------------  ESTILOS PARA MOVIL --------------*/
 
 /* Pantallas estrechas */
