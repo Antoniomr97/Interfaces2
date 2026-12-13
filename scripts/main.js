@@ -1,3 +1,4 @@
+
 // Obtenemos los elementos
 
 // Para la página principal de juegos
@@ -28,6 +29,10 @@ if (themeIcon) {
   } else {
     themeIcon.src = "assets/images/icons/sun.svg";
   }
+
+  // El icono es decorativo porque el botón ya tiene su propio aria-label
+
+  themeIcon.alt = "";
 }
 
 if (themeIconS) {
@@ -35,6 +40,22 @@ if (themeIconS) {
     themeIconS.src = "../assets/images/icons/moon.svg";
   } else {
     themeIconS.src = "../assets/images/icons/sun.svg";
+  }
+
+  // El icono es decorativo porque el botón ya tiene su propio aria-label
+
+  themeIconS.alt = "";
+}
+
+// Actualizamos la descripción accesible del botón según el tema inicial
+
+if (themeToggle) {
+  const isLight = document.documentElement.classList.contains("theme-light");
+
+  if (isLight) {
+    themeToggle.setAttribute("aria-label", "Cambiar a modo oscuro");
+  } else {
+    themeToggle.setAttribute("aria-label", "Cambiar a modo claro");
   }
 }
 
@@ -80,7 +101,11 @@ async function loadGames() {
       const image = document.createElement("img");
       image.classList.add("gameImage");
       image.src = game.image_url;
-      image.alt = `Portada de ${game.name}`;
+
+      // Añadimos un texto alternativo con el nombre del videojuego para mejorar la accesibilidad
+
+      image.alt = `Carátula de ${game.name}`;
+
       image.loading = "lazy";
 
       // Ahora si añadimos la imagen al div que creamos para ella
@@ -180,6 +205,7 @@ if (themeToggle) {
     }
 
     // Actualizamos la descripción accesible del botón
+
     if (isLight) {
       themeToggle.setAttribute("aria-label", "Cambiar a modo oscuro");
     } else {

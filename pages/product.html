@@ -1,9 +1,10 @@
+
 <!doctype html>
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PriceSlice</title>
+    <title>Historial de precios de videojuegos: Expedition 33 | PriceSlice</title>
     <link
       rel="icon"
       href="../assets/images/ico/favicon.ico"
@@ -11,8 +12,9 @@
     />
     <meta
       name="description"
-      content="PriceSlice: compara precios y encuentra las mejores ofertas."
+      content="Consulta el historial de precios, compara sus descuentos y descubre cuándo comprarlo al mejor precio con PriceSlice."
     />
+    <meta name="robots" content="index, follow" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,6 +28,15 @@
     <script src="../scripts/main.js" defer></script>
   </head>
   <body>
+
+    <!-- Enlace para saltar directamente al contenido principal -->
+    <a
+      href="#mainContent"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[2000] focus:rounded-lg focus:bg-blue-600 focus:px-4 focus:py-2 focus:text-white"
+    >
+      Saltar al contenido principal
+    </a>
+
     <header>
       <div class="headerLeft">
         <div class="logo">
@@ -33,41 +44,67 @@
             <img
               class="logoImg"
               src="../assets/images/logo/logo.png"
-              alt="logoPriceSlice"
+              alt="PriceSlice, página de inicio"
             />
           </a>
         </div>
       </div>
+
       <div class="headerRight">
+
+        <!-- Buscador con etiqueta accesible -->
+        <label for="gameInputGameHeader" class="sr-only">
+          Buscar videojuegos
+        </label>
+
         <input
-          type="text"
-          placeholder="Busqueda"
+          type="search"
+          placeholder="Búsqueda de videojuegos"
           name="gameInputGameHeader"
           id="gameInputGameHeader"
           class="gameInputGameHeader block w-full mt-6 mb-4 px-4 py-2 font-sans text-base text-white bg-[#0e131d] border border-[#303a4c] rounded-lg outline-none transition-all duration-300 placeholder:text-[#737f93] hover:border-[#46536a] focus:border-[#4678ff] focus:ring-[3px] focus:ring-[#1254f3]/15"
         />
-        <div
-          class="btnHeaderGames headerButton flex flex-row items-center justify-center gap-1 w-auto h-auto px-5 py-2 text-lg font-bold rounded-lg cursor-pointer bg-blue-600 text-white mr-5 transition-all duration-300 hover:bg-blue-500 hover:scale-110 hover:shadow-[0_0_0_3px_rgb(18_84_243_/_15%)]"
+
+        <!-- Botón de favoritos pendiente de implementar -->
+        <button
+          type="button"
+          class="btnHeaderGames headerButton flex flex-row items-center justify-center gap-1 w-auto h-auto px-5 py-2 text-lg font-bold rounded-lg cursor-not-allowed bg-blue-600 text-white mr-5 transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4678ff]"
+          aria-disabled="true"
+          title="Favoritos próximamente"
         >
           Favoritos
-        </div>
-        <div
-          class="btnHeaderGames headerButton flex flex-row items-center justify-center gap-1 w-auto h-auto px-5 py-2 text-lg font-bold rounded-lg cursor-pointer bg-blue-600 text-white mr-5 transition-all duration-300 hover:bg-blue-500 hover:scale-110 hover:shadow-[0_0_0_3px_rgb(18_84_243_/_15%)]"
+        </button>
+
+        <!-- Acceso de usuario pendiente de implementar -->
+        <button
+          type="button"
+          class="btnHeaderGames headerButton flex flex-row items-center justify-center gap-1 w-auto h-auto px-5 py-2 text-lg font-bold rounded-lg cursor-not-allowed bg-blue-600 text-white mr-5 transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4678ff]"
+          aria-disabled="true"
+          title="Cuenta de usuario próximamente"
         >
           Vermillion
           <img
             src="../assets/images/icons/person.svg"
-            alt="User"
+            alt=""
             class="userIco"
           />
-        </div>
-        <button class="headerMenuIcon" aria-label="Abrir menú">
+        </button>
+
+        <!-- Menú móvil pendiente de implementar -->
+        <button
+          class="headerMenuIcon"
+          type="button"
+          aria-label="Menú de navegación no disponible todavía"
+          disabled
+        >
           <img
             src="../assets/images/icons/menu.svg"
-            alt="Menu Desplegable"
+            alt=""
             class="menuIco"
           />
         </button>
+
+        <!-- Botón para cambiar de tema -->
         <button
           class="themeToggle"
           id="themeToggle"
@@ -75,13 +112,19 @@
           aria-label="Cambiar a modo claro"
           title="Cambiar tema"
         >
-          <img id="themeIconS" src="../assets/images/icons/sun.svg" />
+          <img
+            id="themeIconS"
+            src="../assets/images/icons/sun.svg"
+            alt=""
+          />
         </button>
+
       </div>
     </header>
 
-    <main class="productMain">
-      <section class="productSection">
+    <main class="productMain" id="mainContent" tabindex="-1">
+
+      <section class="productSection" aria-labelledby="productTitle">
 
         <!-- Botón para volver a la página principal de juegos -->
         <a href="main.html" class="backButton">
@@ -90,11 +133,12 @@
 
         <div class="productPage" id="productPage">
           <div class="productImgPrices">
+
             <!-- Portada -->
             <div class="productImgContainer">
               <img
                 src="https://image.api.playstation.com/vulcan/ap/rnd/202501/2217/e5833a53529ff9879e87689f1e8b04d45ba7e6c97fa791e2.png"
-                alt="Portada Expedition 33"
+                alt="Carátula del videojuego Clair Obscur: Expedition 33"
                 class="productImg"
               />
             </div>
@@ -102,22 +146,36 @@
             <!-- Nombre, precio y plataforma -->
             <div class="namePrices">
               <div class="productName">
-                <span class="productTitle">Expedition 33</span>
-                <img
-                  src="../assets/images/icons/heart.svg"
-                  alt="Icono Favoritos"
-                  class="favouriteIco"
-                />
+                <h1 class="productTitle" id="productTitle">
+                  Expedition 33: historial de precios y descuentos
+                </h1>
+
+                <!-- Botón de favoritos pendiente de implementar -->
+                <button
+                  type="button"
+                  class="favouriteIco border-0 bg-transparent p-0"
+                  aria-label="Añadir Expedition 33 a favoritos"
+                  title="Favoritos próximamente"
+                  disabled
+                >
+                  <img
+                    src="../assets/images/icons/heart.svg"
+                    alt=""
+                    style="width: 100%; height: 100%; object-fit: contain;"
+                  />
+                </button>
               </div>
 
               <div class="productPrice">
                 <p class="productPrimary">
-                  Precio actual: <span class="secondaryCTA">25.99€</span>
+                  Precio actual:
+                  <span class="secondaryCTA">25.99€</span>
                 </p>
+
                 <p class="productPrimary">
                   Plataforma:
-                  <span class="secondaryCTA productPlatform">PS4</span
-                  ><span class="secondaryCTA productPlatform">PS5</span>
+                  <span class="secondaryCTA productPlatform">PS4</span>
+                  <span class="secondaryCTA productPlatform">PS5</span>
                 </p>
               </div>
             </div>
@@ -147,9 +205,18 @@
           <div class="productGraph">
             <img
               src="../assets/images/img/graph.png"
-              alt="Gráfica de descuento"
+              alt="Gráfica de evolución histórica del precio de Expedition 33"
+              aria-describedby="productGraphDescription"
               class="productGraphImg"
             />
+
+            <!-- Descripción textual adicional de la gráfica -->
+            <p id="productGraphDescription" class="sr-only">
+              La gráfica representa la evolución histórica del precio del
+              videojuego. Los datos destacados de esta ficha son: precio actual
+              de 25.99 euros, precio mínimo de 17.99 euros, descuento actual
+              del 56.68 por ciento y descuento máximo del 70.01 por ciento.
+            </p>
           </div>
         </div>
       </section>
@@ -158,19 +225,26 @@
     <footer>
       <div class="footerContent">
         <p>©PriceSlice 2026</p>
-        <p class="contactFooterBtn"><a href="">Contactanos</a></p>
+
+        <!-- Contacto pendiente de implementar -->
+        <p class="contactFooterBtn">
+          Contactanos
+        </p>
       </div>
+
       <div class="footerIcos">
         <img
           src="../assets/images/icons/discord.svg"
           alt="Discord"
           class="discordIco"
         />
+
         <img
           src="../assets/images/icons/instagram.svg"
           alt="Instagram"
           class="instagramIco"
         />
+
         <img
           src="../assets/images/icons/twitter-x.svg"
           alt="Twitter-X"
@@ -178,5 +252,6 @@
         />
       </div>
     </footer>
+
   </body>
 </html>
